@@ -1,0 +1,89 @@
+/* styles.css - Custom styles for Capital Cities Quiz */
+
+/* Soft gradient background */
+body {
+  background: linear-gradient(135deg, #dbeafe, #ede9fe, #fce7f3);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Smooth fade-in for sections */
+#intro-section,
+#quiz-section,
+#result-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Make visible when shown */
+#intro-section:not(.hidden),
+#quiz-section:not(.hidden),
+#result-section:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Enhance button styles */
+button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Highlight correct/incorrect answers with subtle glow */
+.bg-green-400 {
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+}
+.bg-red-400 {
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+}
+
+/* Make quiz card pop slightly */
+.max-w-xl {
+  animation: popIn 0.5s ease forwards;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Result section styling */
+#result-section h2 {
+  color: #6d28d9; /* Tailwind purple-800 */
+  letter-spacing: 1px;
+}
+#score-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151; /* Tailwind gray-700 */
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .max-w-xl {
+    padding: 1.5rem;
+  }
+}
